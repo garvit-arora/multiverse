@@ -1,19 +1,33 @@
 import styles from "./OfflineFooter.module.css";
 
 const columns = [
-  ["Product", "Atlas", "Verse", "Passport", "Runtime"],
-  ["Build", "Architecture", "Runtime SDK", "Workflow schema", "API reference"],
-  ["Open source", "Repository", "Roadmap", "Security", "System status"],
-  ["Legal", "Privacy", "Terms", "Licences"],
+  { title: "Product", links: [["Atlas", "#atlas"], ["Verse", "#verse"], ["Passport", "#passport"], ["Runtime", "#runtime"]] },
+  { title: "Learn", links: [["How it works", "#architecture"], ["Customer stories", "#testimonials"]] },
+  { title: "Project", links: [["Source code", "https://github.com/garvit-arora/multiverse"], ["MIT license", "https://github.com/garvit-arora/multiverse/blob/main/LICENSE"]] },
 ];
 
 export function OfflineFooter() {
   return <footer className={styles.footer}>
-    <div className={styles.top}>
-      <div className={styles.intro}><a href="#" className={styles.brand}><b>Multiverse</b></a><h2>Know every reality<br/>before you ship one.</h2><p>Open-source behavioural infrastructure for self-hosted Flagsmith.</p><button type="button">Open your workspace <span>↗</span></button></div>
-      <div className={styles.columns}>{columns.map(([title,...items])=><nav key={title}><h3>{title}</h3>{items.map(item=><a href="#" key={item}>{item}</a>)}</nav>)}</div>
+    <div className={styles.inner}>
+      <div className={styles.top}>
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>MULTIVERSE / PRODUCT BEHAVIOUR</p>
+          <h2>Know what changes<br/>before it reaches customers.</h2>
+          <p className={styles.description}>Explore real user journeys across the feature choices that shape your product.</p>
+          <a className={styles.cta} href="/signup">Open your workspace <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div className={styles.columns}>
+          {columns.map(column => <nav key={column.title} aria-label={column.title}>
+            <h3>{column.title}</h3>
+            {column.links.map(([label, href]) => <a href={href} key={label}>{label}</a>)}
+          </nav>)}
+        </div>
+      </div>
+      <div className={styles.meta}>
+        <small>&#169; 2026 Multiverse</small>
+        <a href="/signin">Sign in</a>
+      </div>
+      <div className={styles.wordmark}>Multiverse</div>
     </div>
-    <div className={styles.meta}><small>© 2026 Multiverse. Open source.</small><small>Observe · Version · Carry · Resolve</small><a href="mailto:hello@multiverse.dev">hello@multiverse.dev</a></div>
-    <div className={styles.wordmark} aria-label="Multiverse">MULTIVERSE</div>
   </footer>;
 }

@@ -23,7 +23,7 @@ export function FeatureAccordion() {
     <div className={styles.layout}>
       <div className={styles.list}>{features.map(feature => {
         const open = active === feature.id;
-        return <article key={feature.id} data-open={open}>
+        return <article key={feature.id} id={feature.id} data-open={open}>
           <button type="button" aria-expanded={open} aria-controls={`${feature.id}-panel`} onClick={() => setActive(feature.id)}><span>{feature.number}</span><strong>{feature.title}</strong><ChevronDown size={18}/></button>
           <div id={`${feature.id}-panel`} className={styles.answer} aria-hidden={!open}><div><small>{feature.kicker}</small><p>{feature.description}</p><img src={feature.image} alt="" className={styles.mobileImage}/></div></div>
         </article>;
