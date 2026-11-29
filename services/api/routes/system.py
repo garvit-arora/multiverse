@@ -22,7 +22,7 @@ from services.api.models.schema import (
 router = APIRouter(tags=["system"])
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])
 def health():
     return {"status": "ok", "service": "multiverse-api"}
 
