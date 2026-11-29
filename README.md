@@ -13,6 +13,7 @@ Multiverse helps teams understand what feature-flag choices change in a real cus
 - [Product visuals](#product-visuals)
 - [How black-box testing works](#how-black-box-testing-works)
 - [A typical workflow](#a-typical-workflow)
+- [Track 3 demo walkthrough](#track-3-demo-walkthrough)
 - [Responsible use](#responsible-use)
 - [Getting started](#getting-started)
 - [Project information](#project-information)
@@ -65,6 +66,26 @@ The results are scoped to the registered application, build, and workflow. A mat
 4. Choose the feature values and a reasonable test budget.
 5. Run Atlas and review the captured outcomes.
 6. Keep a useful result in Verse, then issue a Passport when a compatible product needs to carry approved preferences.
+
+## Track 3 demo walkthrough
+
+Use this walkthrough to show the full path from a Flagsmith flag to an observed product result.
+
+### Prepare the demo
+
+1. Start the self-hosted stack by following [CREDENTIALS.md](CREDENTIALS.md). It runs Flagsmith with Docker Compose.
+2. In Flagsmith, create a project and a non-production environment. Add a boolean feature called `new_checkout` and copy that environment's SDK key.
+3. Have a staging application ready that you own or are authorized to test. Its URL must be reachable from the Multiverse API and worker. The repository does not include a sample target application yet.
+
+### Show the product
+
+1. Open **Applications** in Multiverse, register the staging URL, and connect it to the Flagsmith sandbox. For the local Compose setup, the API can reach Flagsmith at `http://flagsmith:8000/api/v1/`.
+2. In **Application setup**, register a workflow. Give it a name, choose the starting path, and add a visible action such as a screenshot or navigation.
+3. Open **Atlas**, select the application, enter `new_checkout`, choose the workflow, and explore the `Off` and `On` values with a small test budget.
+4. Start the exploration and show its status and captured observations. Explain any difference using the pages or screenshots Atlas recorded.
+5. If time permits, keep a useful configuration in **Verse** and show the branch created from that evidence.
+
+For a hosted Render demo, the API can connect to Flagsmith Cloud. To demonstrate the self-hosted part of Track 3, show the local Docker Compose Flagsmith instance and run the walkthrough against it. Do not use a production Flagsmith environment or an application you do not have permission to test.
 
 ## Responsible use
 
