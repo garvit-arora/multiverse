@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Activity, Check, ChevronDown, Circle, Clock3, CreditCard, Eye, EyeOff, FolderKanban, GitBranch, Globe2, HeartPulse, History, Layers3, MessageSquare, PanelLeftClose, Plus, Search, Send, UserPlus, X, Zap } from "lucide-react";
 import { Page } from "./components/Page";
+import { DocsRedirect } from "./components/DocsRedirect";
 import { Cursor } from "./components/Cursor";
 import { LandingSections } from "./components/LandingSections";
 import { ResultsSection } from "./components/ResultsSection";
@@ -70,6 +71,7 @@ export default function App() {
 
   if (location.pathname.startsWith("/dashboard") && !dashboardPage) return <Navigate to="/dashboard/overview" replace/>;
   if (dashboardPage) return <Dashboard activePage={dashboardPage} onSelect={(page)=>navigate(dashboardPath(page))} session={session} onSignOut={async () => { await api.logout().catch(()=>undefined); if(firebaseAuth)await firebaseSignOut(firebaseAuth).catch(()=>undefined); setSession(null); navigate("/signin", { replace: true }); }} />;
+  if (location.pathname === "/docs") return <DocsRedirect/>;
 
   if (location.pathname === "/") return <SmoothLanding><Page onGetStarted={() => navigate("/signup")} /><ResultsSection/><FeatureAccordion/><LandingSections/><Cursor /></SmoothLanding>;
 

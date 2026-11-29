@@ -1,5 +1,7 @@
 FROM node:24-alpine AS build
 WORKDIR /app
+ARG VITE_DOCS_URL
+ENV VITE_DOCS_URL=${VITE_DOCS_URL}
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .

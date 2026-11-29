@@ -1,0 +1,16 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Multiverse",
+  "colors": {
+    "primary": "#FFFFFF"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Multiverse",
+        "pages": ["index", "Multiverse-Product-Guide"]
+      }
+    ]
+  }
+}

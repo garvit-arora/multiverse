@@ -15,7 +15,10 @@ Multiverse helps teams understand what feature-flag choices change in a real cus
 - [A typical workflow](#a-typical-workflow)
 - [Track 3 demo walkthrough](#track-3-demo-walkthrough)
 - [Self-hosting Flagsmith](#self-hosting-flagsmith)
+- [Documentation site](#documentation-site)
 - [Responsible use](#responsible-use)
+- [Quick setup](#quick-setup)
+- [How Multiverse uses Flagsmith](#how-multiverse-uses-flagsmith)
 - [Getting started](#getting-started)
 - [Project information](#project-information)
 
@@ -142,6 +145,18 @@ docker compose down
 
 To remove the local database and Flagsmith data as well, run `docker compose down -v`. This permanently deletes the local Compose volumes, including stored Flagsmith configuration and Multiverse records.
 
+## Documentation site
+
+The product guide is a [Mintlify](https://mintlify.com) site in the [`docs/`](docs/) directory. To preview it locally, install Node.js 20.17 or newer, clone this repository, and run:
+
+```bash
+cd multiverse/docs
+npm i -g mint
+mint dev
+```
+
+Open <http://localhost:3000>. The landing-page **Self-host** button points to this preview locally. For Mintlify hosting, connect the repository and set the docs directory to `/docs`; configure `VITE_DOCS_URL` to the published docs URL when building the frontend. The setup and product walkthrough live in [`docs/Multiverse-Product-Guide.md`](docs/Multiverse-Product-Guide.md).
+
 ## Responsible use
 
 - Test only applications you own or have permission to assess.
@@ -149,6 +164,25 @@ To remove the local database and Flagsmith data as well, run `docker compose dow
 - Keep test budgets appropriate to the size of the configuration space.
 - Treat every result as evidence for the specific build and journey that produced it.
 - Review Passport scope and expiry before sharing a profile.
+
+## Quick setup
+
+Run the complete local stack, including self-hosted Flagsmith, with Docker Compose:
+
+```bash
+git clone https://github.com/garvit-arora/multiverse.git
+cd multiverse
+python scripts/generate_secrets.py
+docker compose up --build -d
+```
+
+On Windows, use `py -3 scripts/generate_secrets.py` if `python` is not available. When the containers are ready, open Multiverse at <http://localhost:5173> and Flagsmith at <http://localhost:8000>. Create a Flagsmith project, a non-production environment, and a feature flag; then register your authorized staging application in Multiverse, connect that environment with its environment key, and register a workflow before starting an Atlas exploration. See [CREDENTIALS.md](CREDENTIALS.md) for environment variables and deployment credentials, or follow the [step-by-step product guide](docs/Multiverse-Product-Guide.md).
+
+## How Multiverse uses Flagsmith
+
+Flagsmith supplies the feature-flag state that Multiverse explores. In the Applications setup, a user connects a registered target to a Flagsmith environment with that environment's SDK key. The API validates the connection and stores the environment credential encrypted; Atlas uses the connected environment and declared flag values while running the registered journey, then records the resulting observable evidence against that application, build, and workflow. This lets a team compare how selected flag combinations affect the same customer journey.
+
+The repository's Docker Compose setup runs Flagsmith Community Edition and its PostgreSQL database alongside the Multiverse API and worker. The API reaches it over the internal Compose network at `http://flagsmith:8000/api/v1/`. A Flagsmith management API token is optional for management operations and is kept server-side; it is separate from the environment SDK key. Use a sandbox or staging environment, not production. The complete setup and connection steps are in [Self-hosting Flagsmith](#self-hosting-flagsmith) and the [Mintlify guide](docs/Multiverse-Product-Guide.md#set-up-self-hosted-flagsmith).
 
 ## Getting started
 
