@@ -14,6 +14,7 @@ Multiverse helps teams understand what feature-flag choices change in a real cus
 - [How black-box testing works](#how-black-box-testing-works)
 - [A typical workflow](#a-typical-workflow)
 - [Track 3 demo walkthrough](#track-3-demo-walkthrough)
+- [Self-hosting Flagsmith](#self-hosting-flagsmith)
 - [Responsible use](#responsible-use)
 - [Getting started](#getting-started)
 - [Project information](#project-information)
@@ -86,6 +87,60 @@ Use this walkthrough to show the full path from a Flagsmith flag to an observed 
 5. If time permits, keep a useful configuration in **Verse** and show the branch created from that evidence.
 
 For a hosted Render demo, the API can connect to Flagsmith Cloud. To demonstrate the self-hosted part of Track 3, show the local Docker Compose Flagsmith instance and run the walkthrough against it. Do not use a production Flagsmith environment or an application you do not have permission to test.
+
+## Self-hosting Flagsmith
+
+The local development stack runs Flagsmith Community Edition in Docker Compose, backed by a local PostgreSQL container. The same Compose project also starts the Multiverse web app, API, worker, MySQL, and Redis. You do not need a separate hosted Flagsmith account to try the local self-hosted setup.
+
+### Start the stack
+
+1. Install and start Docker Desktop, then clone this repository and open a terminal in its root directory.
+2. Create the local environment file and Passport signing keys if you have not already done so:
+
+   ```powershell
+   python scripts/generate_secrets.py
+   ```
+
+   If Python is launched as `py` on your machine, use `py -3 scripts/generate_secrets.py`. The script does not overwrite an existing `.env`.
+3. Start the services:
+
+   ```powershell
+   docker compose up --build -d
+   ```
+
+4. Wait for the containers to become healthy, then open:
+
+   - Flagsmith: <http://localhost:8000>
+   - Multiverse: <http://localhost:5173>
+   - Multiverse API health: <http://localhost:8001/health>
+
+   Use `docker compose ps` to check container status and `docker compose logs -f flagsmith api worker` to inspect service logs. The first build and Flagsmith database migration can take a few minutes.
+
+### Configure Flagsmith for Multiverse
+
+1. At <http://localhost:8000>, create the initial Flagsmith administrator and an organization.
+2. Create a project and a non-production environment for your authorized test application. Add the feature flags that the workflow will exercise, for example a boolean `new_checkout` flag.
+3. In the environment's settings or SDK keys page, copy its **environment key**. In Multiverse, open **Applications**, choose your application, and connect that environment using the key. The environment key is used to evaluate flags; it is different from a management API token.
+4. If you need Multiverse's management features, create an organization API token in Flagsmith under **API Access**. Put it in `FLAGSMITH_MANAGEMENT_API_TOKEN` in the local `.env`, then restart the API and worker:
+
+   ```powershell
+   docker compose restart api worker
+   ```
+
+   Keep this token private. Do not put it in a `VITE_*` setting, browser code, screenshots, or Git.
+5. In the Multiverse application setup, register a workflow and then run a small Atlas exploration against your staging application.
+
+Inside Docker Compose, the API reaches Flagsmith at `http://flagsmith:8000/api/v1/`; `localhost` inside the API container refers to that container itself. From your browser, use `http://localhost:8000` to access the Flagsmith dashboard. For more environment variables, credentials, and security notes, see [CREDENTIALS.md](CREDENTIALS.md).
+
+### Stop or reset local services
+
+Stop the containers while preserving their data:
+
+```powershell
+docker compose down
+```
+
+To remove the local database and Flagsmith data as well, run `docker compose down -v`. This permanently deletes the local Compose volumes, including stored Flagsmith configuration and Multiverse records.
 
 ## Responsible use
 
